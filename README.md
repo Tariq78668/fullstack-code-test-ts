@@ -1,4 +1,45 @@
-# Ombori Code Test
+# Users: Ombori code test
+
+A list of users that shows a pulsing loader for 3 seconds and loads more users while you scroll.
+Built with React, TypeScript and Vite.
+
+## Run it
+
+You need Node 22.22 or newer.
+
+```
+npm install
+npm start
+```
+
+The app opens on http://localhost:3000.
+
+| Command | What it does |
+| --- | --- |
+| `npm start` | runs the app while you work on it |
+| `npm test` | runs the tests once |
+| `npm run lint` | checks the code with ESLint |
+| `npm run build` | checks the types and builds the app into `dist` |
+
+## Layout
+
+- `src/App.tsx`: shows the loader first and the list after 3 seconds
+- `src/components/Loader.tsx`: the loader from `design/pulse.mp4`, made with CSS only
+- `src/components/UserList.tsx`: the list. It asks for more users when its end is on the screen
+- `src/hooks/useUsers.ts`: loads the pages and keeps track of loading, errors and the end of the list
+- `src/api`: the request to https://reqres.in and its types
+
+## Choices
+
+- **Vite instead of Create React App**, which is no longer maintained.
+- **No library for scrolling or styling.** The browser can tell when the end of the list is visible
+  (`IntersectionObserver`), and the design only needs a little CSS.
+- **The first users are fetched while the loader is shown**, so nobody waits longer than the 3 seconds.
+- People who asked their device for less motion see a still loader.
+
+___
+
+# The task
 
 Hi there, we're really excited that you've made it this far in our interview process and look forward to getting to know you better.
 
