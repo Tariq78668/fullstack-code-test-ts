@@ -1,0 +1,59 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.loader > * {
+  grid-area: 1 / 1;
+  border-radius: 50%;
+  background: #7ebc0a;
+}
+
+.loader__dot {
+  width: 16px;
+  height: 16px;
+}
+
+.loader__ring {
+  width: 89px;
+  height: 89px;
+  opacity: 0;
+  animation: loader-pulse 3s linear infinite;
+}
+
+/* Half a turn behind the first ring */
+.loader__ring--late {
+  animation-delay: -1.5s;
+}
+
+@keyframes loader-pulse {
+  0% {
+    transform: scale(0.18);
+    opacity: 0;
+  }
+  30% {
+    transform: scale(0.72);
+    opacity: 0.22;
+  }
+  60% {
+    opacity: 0.22;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* The still picture from design/01 loading.png */
+@media (prefers-reduced-motion: reduce) {
+  .loader__ring {
+    animation: none;
+    opacity: 0.22;
+  }
+
+  .loader__ring--late {
+    transform: scale(0.72);
+  }
+}

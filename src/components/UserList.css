@@ -1,0 +1,75 @@
+.users {
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+}
+
+.users__title {
+  position: sticky;
+  top: 0;
+  margin: 0;
+  padding: 20px 16px;
+  border-bottom: 1px solid #dadada;
+  background: #f1f1f1;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: center;
+}
+
+.users__list {
+  margin: 0;
+  padding: 0 0 0 16px;
+  list-style: none;
+}
+
+.user {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 15px 16px 16px 0;
+  border-bottom: 1px solid #ebebeb;
+}
+
+.user__avatar {
+  flex: none;
+  border-radius: 50%;
+  background: #ebebeb;
+  object-fit: cover;
+}
+
+.user__name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.users__end {
+  min-height: 56px;
+  padding: 18px 16px;
+  color: #595959;
+  font-size: 14px;
+  text-align: center;
+}
+
+.users__end p {
+  margin: 0 0 12px;
+}
+
+.users__end button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid #595959;
+  border-radius: 22px;
+  background: #fff;
+  color: #000;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* On bigger screens the list looks like a page of its own. */
+@media (min-width: 600px) {
+  .users {
+    border: solid #dadada;
+    border-width: 0 1px;
+  }
+}

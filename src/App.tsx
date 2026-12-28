@@ -1,26 +1,19 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { useEffect, useState } from 'react';
+import { Loader } from './components/Loader';
+import { UserList } from './components/UserList';
+import { useUsers } from './hooks/useUsers';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+const LOADER_TIME = 3000;
+
+export default function App() {
+  // The first users are already fetched while the loader is on the screen.
+  const { users, status, loadMore, retry } = useUsers();
+  const [showLoader, setShowLoader] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setShowLoader(false), LOADER_TIME);
+    return () => clearTimeout(timer);
+  }, []);
+
+  return showLoader ? <Loader /> : <UserList users={users} status={status} onLoadMore={loadMore} onRetry={retry} />;
 }
-
-export default App;
